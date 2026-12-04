@@ -860,6 +860,122 @@ section { padding: 90px 20px; position: relative; }
 }
 .proof-caption span { color: var(--ambar); }
 
+/* Vídeo real do pátio ao lado dos itens de prova */
+.proof-showcase {
+  display: grid;
+  grid-template-columns: minmax(260px, 360px) 1fr;
+  gap: 32px;
+  align-items: center;
+  margin-top: 30px;
+}
+.proof-video {
+  position: relative;
+  margin: 0;
+  aspect-ratio: 9 / 16;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 2px solid var(--ambar);
+  background: #000;
+  box-shadow: 0 0 0 6px rgba(255,184,0,.08), 0 24px 60px rgba(0,0,0,.6);
+}
+.proof-video video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.proof-video-tag {
+  position: absolute;
+  top: 14px; left: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(10,10,10,.78);
+  color: var(--branco);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  backdrop-filter: blur(4px);
+}
+.proof-video-tag i {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--vermelho);
+  box-shadow: 0 0 0 0 rgba(230,57,70,.6);
+  animation: pulse-video 1.8s infinite;
+}
+@keyframes pulse-video {
+  0% { box-shadow: 0 0 0 0 rgba(230,57,70,.6); }
+  70% { box-shadow: 0 0 0 8px rgba(230,57,70,0); }
+  100% { box-shadow: 0 0 0 0 rgba(230,57,70,0); }
+}
+.proof-video-toggle {
+  position: absolute;
+  right: 12px; bottom: 12px;
+  width: 44px; height: 44px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(10,10,10,.78);
+  color: var(--ambar);
+  cursor: pointer;
+  z-index: 2;
+}
+.proof-video-toggle:focus-visible { outline: 2px solid var(--ambar); outline-offset: 3px; }
+.proof-video-toggle svg { width: 18px; height: 18px; }
+.proof-video-toggle .ico-play { display: none; }
+.proof-video.paused .proof-video-toggle .ico-play { display: block; }
+.proof-video.paused .proof-video-toggle .ico-pause { display: none; }
+.proof-video figcaption {
+  position: absolute;
+  left: 0; bottom: 0;
+  width: 100%;
+  padding: 40px 66px 16px 16px;
+  background: linear-gradient(180deg, transparent 0%, rgba(0,0,0,.85) 70%);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.35;
+  pointer-events: none;
+}
+.proof-video figcaption small {
+  display: block;
+  font-size: 11px;
+  color: var(--ambar);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-weight: 800;
+  margin-bottom: 4px;
+}
+/* Itens de prova em lista ao lado do vídeo */
+.proof-showcase .proof-grid {
+  grid-template-columns: 1fr;
+  gap: 14px;
+  margin-top: 0;
+}
+.proof-showcase .proof-card {
+  aspect-ratio: auto;
+  display: flex;
+  align-items: center;
+}
+.proof-showcase .proof-img {
+  position: static;
+  flex: none;
+  width: 92px;
+  height: 92px;
+}
+.proof-showcase .proof-img svg { width: 40px; height: 40px; }
+.proof-showcase .proof-label {
+  position: static;
+  background: none;
+  padding: 18px 20px;
+  font-size: 16px;
+}
+
 /* ============================================
    MAPA
 ============================================ */
@@ -2077,6 +2193,10 @@ section { padding: 90px 20px; position: relative; }
 @media (max-width: 900px) {
   .proof-grid { grid-template-columns: 1fr 1fr; }
   .proof-card:last-child { grid-column: 1/-1; aspect-ratio: 16/9; }
+  .proof-showcase { grid-template-columns: 1fr; justify-items: center; }
+  .proof-video { width: 100%; max-width: 400px; }
+  .proof-showcase .proof-grid { width: 100%; grid-template-columns: 1fr; }
+  .proof-showcase .proof-card:last-child { grid-column: auto; aspect-ratio: auto; }
   .authority-grid { grid-template-columns: 1fr; gap: 40px; }
   .map-wrapper { grid-template-columns: 1fr; }
 }
@@ -2101,6 +2221,9 @@ section { padding: 90px 20px; position: relative; }
 
   .proof-grid { grid-template-columns: 1fr; }
   .proof-card:last-child { aspect-ratio: 4/3; }
+  .proof-showcase .proof-card:last-child { aspect-ratio: auto; }
+  .proof-showcase .proof-img { width: 76px; height: 76px; }
+  .proof-video { max-width: 330px; }
 
   .map-info { padding: 30px 24px; }
 
@@ -2419,6 +2542,19 @@ gtag('config', 'G-1965TDZ1WT');
       <p class="section-desc"><strong>Sem promessa. É aqui, na beira da rodovia.</strong></p>
     </div>
 
+    <div class="proof-showcase">
+    <figure class="proof-video reveal" id="videoPatio">
+      <video src="video-patio.mp4" poster="video-patio.jpg" width="576" height="1024"
+             muted loop playsinline preload="none"
+             aria-label="Vídeo do pátio da Borracharia Chimarrão com caminhões estacionados para atendimento"></video>
+      <span class="proof-video-tag"><i aria-hidden="true"></i>Gravado no pátio</span>
+      <button type="button" class="proof-video-toggle" aria-label="Pausar vídeo">
+        <svg class="ico-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+        <svg class="ico-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+      </button>
+      <figcaption><small>Vídeo real</small>Caminhões no pátio da BR-376 KM 640</figcaption>
+    </figure>
+
     <div class="proof-grid">
       <div class="proof-card reveal">
         <div class="proof-img img-1" aria-label="Borracharia Chimarrão - foto real">
@@ -2465,6 +2601,7 @@ gtag('config', 'G-1965TDZ1WT');
           Pátio amplo, equipe, equipamento
         </div>
       </div>
+    </div>
     </div>
 
     <p class="proof-caption reveal">Quem passa na BR-376, <span>resolve aqui</span></p>
@@ -3133,6 +3270,36 @@ const revealObserver = new IntersectionObserver((entries) => {
   });
 }, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
 document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+// Vídeo do pátio: toca sem som só enquanto está na tela; botão para pausar.
+// Com "reduzir movimento" ligado, fica parado na capa até a pessoa apertar o play.
+(function () {
+  const box = document.getElementById('videoPatio');
+  if (!box) return;
+  const video = box.querySelector('video');
+  const btn = box.querySelector('.proof-video-toggle');
+  const calmo = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let pausadoPelaPessoa = calmo;
+  const marcar = () => {
+    const parado = video.paused;
+    box.classList.toggle('paused', parado);
+    btn.setAttribute('aria-label', parado ? 'Reproduzir vídeo' : 'Pausar vídeo');
+  };
+  video.addEventListener('play', marcar);
+  video.addEventListener('pause', marcar);
+  marcar();
+  btn.addEventListener('click', () => {
+    if (video.paused) { pausadoPelaPessoa = false; video.play().catch(() => {}); }
+    else { pausadoPelaPessoa = true; video.pause(); }
+  });
+  if (!('IntersectionObserver' in window)) return;
+  new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (e.isIntersecting && !pausadoPelaPessoa) video.play().catch(() => {});
+      else if (!e.isIntersecting && !video.paused) video.pause();
+    });
+  }, { threshold: 0.4 }).observe(video);
+})();
 
 // Header sombra ao rolar
 const header = document.querySelector('.header');
